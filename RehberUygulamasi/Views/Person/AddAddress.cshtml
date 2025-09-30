@@ -1,0 +1,42 @@
+﻿@model RehberUygulamasi.DTOs.AddressCreateDto
+
+@{
+    ViewData["Title"] = "Yeni Adres Ekle";
+}
+
+<h1>Yeni Adres Ekle</h1>
+<h4>Adres Bilgileri</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddAddress">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PersonId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="City" class="control-label"></label>
+                <input asp-for="City" class="form-control" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FullAddress" class="control-label"></label>
+                <textarea asp-for="FullAddress" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="FullAddress" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Adresi Ekle" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Details" asp-route-id="@Model.PersonId">Detaylara Geri Dön</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

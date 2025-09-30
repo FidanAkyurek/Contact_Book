@@ -1,0 +1,46 @@
+﻿@model RehberUygulamasi.Models.Person
+
+@{
+    ViewData["Title"] = "Kişiyi Sil";
+}
+
+<h1>Sil</h1>
+<h3>Bu kişiyi silmek istediğinize emin misiniz?</h3>
+<p class="text-danger">Bu işlem geri alınamaz ve kişiye ait tüm telefon ve adres bilgileri de silinecektir.</p>
+
+<div>
+    <h4>Kişi Bilgileri</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Ad</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FirstName)</dd>
+
+        <dt class="col-sm-2">Soyad</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.LastName)</dd>
+
+        <dt class="col-sm-2">E-posta</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+
+    <h5>Telefon Numaraları</h5>
+    <ul>
+        @foreach (var phone in Model.Phones)
+        {
+            <li>@phone.Number</li>
+        }
+    </ul>
+
+    <h5>Adresler</h5>
+    <ul>
+        @foreach (var address in Model.Addresses)
+        {
+            <li>@address.FullAddress, @address.City</li>
+        }
+    </ul>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Evet, Sil" class="btn btn-danger" /> |
+        <a asp-action="Index">Listeye Geri Dön</a>
+    </form>
+</div>

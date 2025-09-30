@@ -1,0 +1,119 @@
+﻿@model RehberUygulamasi.DTOs.PersonCreateUpdateDto
+
+@{
+    ViewData["Title"] = "Kişiyi Düzenle";
+}
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+        <h1>Kişiyi Düzenle</h1>
+        <div>
+            <input type="submit" value="Değişiklikleri Kaydet" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Listeye Geri Dön</a>
+        </div>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Kişi Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 form-group mb-2">
+                    <label asp-for="FirstName"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 form-group mb-2">
+                    <label asp-for="LastName"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 form-group mb-2">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Telefon Numaraları</h5>
+                </div>
+                <div class="card-body">
+                    <div id="phone-container">
+                        @for (int i = 0; i < Model.Phones.Count; i++)
+                        {
+                            <div class="input-group mb-2">
+                                <input asp-for="Phones[i].Number" class="form-control" maxlength="11" />
+                                <button type="button" class="btn btn-danger remove-item">Sil</button>
+                            </div>
+                        }
+                    </div>
+                    <button type="button" id="add-phone" class="btn btn-success mt-2">Telefon Ekle</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Adresler</h5>
+                </div>
+                <div class="card-body">
+                    <div id="address-container">
+                        @for (int i = 0; i < Model.Addresses.Count; i++)
+                        {
+                            <div class="address-item mb-2">
+                                <input asp-for="Addresses[i].City" class="form-control mb-1" placeholder="Şehir" />
+                                <input asp-for="Addresses[i].FullAddress" class="form-control" placeholder="Tam Adres" />
+                                <button type="button" class="btn btn-danger btn-sm remove-item mt-1">Sil</button>
+                            </div>
+                        }
+                    </div>
+                    <button type="button" id="add-address" class="btn btn-success mt-2">Adres Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            let phoneIndex = @Model.Phones.Count;
+            $('#add-phone').click(function () {
+                var template = `<div class="input-group mb-2">
+                                    <input name="Phones[${phoneIndex}].Number" class="form-control" placeholder="05xxxxxxxxx" maxlength="11"/>
+                                    <button type="button" class="btn btn-danger remove-item">Sil</button>
+                                </div>`;
+                $('#phone-container').append(template);
+                phoneIndex++;
+            });
+
+            let addressIndex = @Model.Addresses.Count;
+            $('#add-address').click(function () {
+                var template = `<div class="address-item mb-2">
+                                    <input name="Addresses[${addressIndex}].City" class="form-control mb-1" placeholder="Şehir" />
+                                    <input name="Addresses[${addressIndex}].FullAddress" class="form-control" placeholder="Tam Adres" />
+                                    <button type="button" class="btn btn-danger btn-sm remove-item mt-1">Sil</button>
+                                </div>`;
+                $('#address-container').append(template);
+                addressIndex++;
+            });
+
+            $(document).on('click', '.remove-item', function () {
+                $(this).closest('.input-group, .address-item').remove();
+            });
+        });
+    </script>
+}
